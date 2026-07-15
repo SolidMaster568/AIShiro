@@ -18,7 +18,7 @@ export const brand = {
   name: 'AIShiro',
   /** One name. The live site currently ships three. */
   tagline: 'The intelligence layer for ophthalmology',
-  address: 'Westzeedijk 78C, Rotterdam 3016 AG, The Netherlands',
+  address: 'Westzeedijk, Rotterdam, South Holland 3016 AG, NL',
   year: new Date().getFullYear(),
 } as const
 
