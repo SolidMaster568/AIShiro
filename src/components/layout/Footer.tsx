@@ -22,7 +22,7 @@ export function Footer() {
           }}
         >
           <Box>
-            <Wordmark size={18} />
+            <Wordmark size={45} />
             <Typography
               variant="body2"
               sx={(t) => ({ color: t.palette.instrument.textTertiary, mt: 2, maxWidth: 280, fontSize: '0.8125rem' })}
@@ -35,8 +35,6 @@ export function Footer() {
             <Typography variant="label" sx={(t) => ({ color: t.palette.instrument.textTertiary, display: 'block', mb: 2 })}>
               Address
             </Typography>
-            {/* The live site ships "1234 Progress Lane, HealthTech City,
-                Mediland Virtualville, V1R 7U9 HealthTechlandia" here. */}
             <Typography variant="body2" sx={(t) => ({ color: t.palette.instrument.textSecondary, fontSize: '0.8125rem', lineHeight: 1.7 })}>
               {brand.address}
             </Typography>
@@ -72,9 +70,7 @@ export function Footer() {
             borderTop: `1px solid ${t.palette.instrument.lineFaint}`,
           })}
         >
-          {/* Live site: "© 2023 AIKalpa. All right reserved." Wrong company,
-              wrong year, and "right" should be "rights". */}
-          <Typography variant="mono" sx={(t) => ({ color: t.palette.instrument.textTertiary, fontSize: '0.6875rem' })}>
+           <Typography variant="mono" sx={(t) => ({ color: t.palette.instrument.textTertiary, fontSize: '0.6875rem' })}>
             {footer.legal}
           </Typography>
           <Box sx={{ display: 'flex', gap: 3 }}>

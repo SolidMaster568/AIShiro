@@ -14,6 +14,9 @@ export function Hero() {
         alignItems: 'center',
         py: { xs: 8, md: 4 },
         overflow: 'hidden',
+        // Hero sits 60px down (below the sticky nav in flow); offsetting the
+        // anchor by more than that clamps the "#top" jump to the true page top.
+        scrollMarginTop: '72px',
       }}
     >
       <HeroRetina />

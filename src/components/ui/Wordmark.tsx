@@ -4,20 +4,6 @@ interface WordmarkProps {
   size?: number
 }
 
-/**
- * The mark: a ring for the neuroretinal rim, broken at 138.7° — the exact
- * wedge angle src/retina/fundus.ts uses for this project's demo case, not a
- * rounded stand-in. It reads as an instrument rather than another AI-vision
- * eyeball, and the break carries two meanings at once: clinically it is the
- * ISNT-rule rim defect the viewer reports, and conceptually it is a circle
- * that hasn't been closed — the same idea as "seven systems, one picture"
- * stated as a shape instead of a sentence.
- *
- * The cup dot (0.62 C/D, the same ratio reported in the viewer) only appears
- * at 32px and above. Below that it was tested down to 16px and the second
- * colour stops resolving before the ring itself does, so it drops rather than
- * degrading into noise — see the mark study for the size ladder this is based on.
- */
 export function Wordmark({ size = 20 }: WordmarkProps) {
   const theme = useTheme()
   const t = theme.palette.instrument

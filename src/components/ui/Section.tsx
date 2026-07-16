@@ -18,7 +18,9 @@ export function Section({ id, eyebrow, headline, lede, children, maxWidth = 'lg'
     <Box
       component="section"
       id={id}
-      sx={[{ py: { xs: 8, md: 14 }, position: 'relative' }, ...(Array.isArray(sx) ? sx : [sx])]}
+      // scrollMarginTop offsets anchor jumps by the 60px sticky nav (+12px gap)
+      // so a section heading lands clear of the header instead of under it.
+      sx={[{ py: { xs: 8, md: 14 }, position: 'relative', scrollMarginTop: '72px' }, ...(Array.isArray(sx) ? sx : [sx])]}
     >
       <Container maxWidth={maxWidth}>
         {(eyebrow || headline || lede) && (
