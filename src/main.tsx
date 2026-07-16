@@ -1,6 +1,3 @@
-// Fonts are bundled rather than pulled from Google. The current site @imports
-// four families from a CDN at render time; self-hosting removes that round-trip
-// and means the demo still renders correctly on a conference-room connection.
 import '@fontsource/instrument-serif/400.css'
 import '@fontsource-variable/archivo/index.css'
 import '@fontsource-variable/jetbrains-mono/index.css'

@@ -9,11 +9,6 @@ import { ViewerSection } from './sections/ViewerSection'
 import { Company } from './sections/Company'
 import { Contact } from './sections/Contact'
 
-/**
- * Order matters: the problem, then what the product does about it, then the
- * deep dive. Functions comes before the viewer so the viewer reads as one
- * function shown in full rather than as the only thing there is.
- */
 export function Page() {
   return (
     <>

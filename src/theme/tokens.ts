@@ -1,15 +1,5 @@
 /**
  * Clinical Instrument — design tokens.
- *
- * The palette is derived from ophthalmic imaging rather than chosen for taste:
- * a fundus photograph really is amber, the optic disc really is pale bone, and
- * retinal vessels really are oxblood. Using those values as the brand palette
- * means the product surface and the marketing surface agree with each other,
- * and it puts the site somewhere no other AI health company currently sits.
- *
- * Teal is the one non-anatomical colour. That is deliberate: it marks anything
- * the machine produced (overlays, confidence, segmentation) so a clinician can
- * always tell at a glance what the eye showed vs. what the model inferred.
  */
 
 /** Raw anatomical colours used by the canvas renderers. Not UI colours. */

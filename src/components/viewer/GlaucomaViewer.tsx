@@ -88,21 +88,22 @@ export function GlaucomaViewer() {
         background: t.palette.instrument.bgRaised,
       })}
     >
-      {/* Instrument header. */}
+      {/* Instrument header. On phones the meta line and the two mode switches
+          split into two deliberate rows rather than wrapping into each other. */}
       <Box
         sx={(t) => ({
           display: 'flex',
-          alignItems: 'center',
+          alignItems: { xs: 'stretch', sm: 'center' },
           justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 1.5,
+          flexDirection: { xs: 'column', sm: 'row' },
+          gap: { xs: 1.25, sm: 1.5 },
           px: { xs: 1.5, md: 2 },
           py: 1.25,
           borderBottom: `1px solid ${t.palette.instrument.line}`,
           background: t.palette.instrument.bgInset,
         })}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.5, md: 2.5 }, flexWrap: 'wrap' }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 1.25, md: 2.5 }, flexWrap: 'wrap' }}>
           <Typography variant="label" sx={(t) => ({ color: t.palette.instrument.text })}>
             {study.patientId}
           </Typography>
@@ -126,7 +127,15 @@ export function GlaucomaViewer() {
           </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 1,
+            justifyContent: { xs: 'space-between', sm: 'flex-start' },
+            flexShrink: 0,
+          }}
+        >
           <Segmented
             value={eye}
             options={EYE_OPTIONS}
@@ -143,16 +152,20 @@ export function GlaucomaViewer() {
         </Box>
       </Box>
 
-      {/* Body. */}
+      {/* Body. The tracks are minmax(0, …) — including the single mobile column —
+          so a track can shrink below its content. Without the 0 floor the fundus's
+          square (a fixed pixel size) becomes the column's minimum width, the column
+          refuses to shrink on resize, and the whole viewer holds its desktop size. */}
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.05fr) minmax(0, 1fr)' },
+          gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1.05fr) minmax(0, 1fr)' },
         }}
       >
         {/* Fundus column. */}
         <Box
           sx={(t) => ({
+            minWidth: 0,
             borderRight: { md: `1px solid ${t.palette.instrument.line}` },
             borderBottom: { xs: `1px solid ${t.palette.instrument.line}`, md: 'none' },
             display: 'flex',

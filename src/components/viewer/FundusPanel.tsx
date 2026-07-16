@@ -37,6 +37,13 @@ export function FundusPanel({ geo, findings }: Props) {
 
   const S = Math.floor(Math.min(size.w, size.h) || 0)
 
+  // Markers and callouts are sized off the canvas, not fixed in pixels. Several
+  // findings sit within a disc-width of each other, so a fixed badge that reads
+  // fine on the desktop panel piles into an unreadable stack on a phone-width
+  // fundus. Scaling keeps their crowding constant across sizes.
+  const badge = Math.round(Math.max(14, Math.min(19, S * 0.04)))
+  const calloutW = Math.max(150, Math.min(232, S - 32))
+
   const colors = useMemo(
     () => ({
       data: theme.palette.instrument.data,
@@ -171,8 +178,8 @@ export function FundusPanel({ geo, findings }: Props) {
                   left: `${(f.x + f.r * 0.707) * 100}%`,
                   top: `${(f.y - f.r * 0.707) * 100}%`,
                   transform: 'translate(-50%, -50%)',
-                  width: 18,
-                  height: 18,
+                  width: badge,
+                  height: badge,
                   display: 'grid',
                   placeItems: 'center',
                   p: 0,
@@ -180,7 +187,7 @@ export function FundusPanel({ geo, findings }: Props) {
                   borderRadius: 0,
                   background: on ? col : 'rgba(8,6,4,0.72)',
                   color: on ? (t.palette.mode === 'dark' ? '#0A0A0B' : '#FCFBF8') : col,
-                  font: `500 10px/1 ${t.typography.mono.fontFamily}`,
+                  font: `500 ${Math.round(badge * 0.56)}px/1 ${t.typography.mono.fontFamily}`,
                   cursor: 'pointer',
                   transition: `all ${t.transitions.duration.shortest}ms`,
                   '&:hover': { transform: 'translate(-50%, -50%) scale(1.15)' },
@@ -206,8 +213,8 @@ export function FundusPanel({ geo, findings }: Props) {
                   left: `${f.x * 100}%`,
                   top: `${(f.y + f.r) * 100}%`,
                   transform: `translate(${right ? '-10%' : '-90%'}, 10px)`,
-                  minWidth: 168,
-                  maxWidth: 232,
+                  width: calloutW,
+                  maxWidth: `calc(100% - 8px)`,
                   p: 1,
                   border: `1px solid ${severityColor(f.severity, colors)}`,
                   background: t.palette.mode === 'dark' ? 'rgba(10,10,11,0.94)' : 'rgba(252,251,248,0.96)',

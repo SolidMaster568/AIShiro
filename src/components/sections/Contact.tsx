@@ -103,7 +103,7 @@ export function Contact() {
                   fontSize: '0.6875rem',
                 })}
               >
-                {status === 'error' ? contact.error : 'Prototype — submissions are not transmitted'}
+                {status === 'error' ? contact.error : 'TALK TO US — we read every message.'}
               </Typography>
               <Button type="submit" variant="contained">
                 {contact.submit}
