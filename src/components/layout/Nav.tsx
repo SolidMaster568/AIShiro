@@ -41,7 +41,7 @@ export function Nav() {
       <Container maxWidth="lg">
         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 60, gap: 2 }}>
           <Link href="#top" aria-label="AIShiro home" sx={{ display: 'flex' }}>
-            <Wordmark />
+            <Wordmark size={33}/>
           </Link>
 
           <Box

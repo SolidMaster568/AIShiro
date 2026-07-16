@@ -2,14 +2,6 @@ import { Box, Typography } from '@mui/material'
 import { Section } from '@/components/ui/Section'
 import { flow } from '@/data/content'
 
-/**
- * The convergence diagram.
- *
- * The live site has this same idea — "Multiple Data Sources → Raw Data
- * Collection → Bottleneck → Actionable Intelligence" — but ships it as a flat
- * exported image. Built in layout instead, the bottleneck can actually be the
- * loudest thing on screen, which is the point the diagram exists to make.
- */
 export function Flow() {
   return (
     <Section id="flow" eyebrow={flow.eyebrow} headline={flow.headline}>
@@ -58,7 +50,6 @@ export function Flow() {
 
         <Connector />
 
-        {/* Bottleneck — the loudest panel on the page, by design. */}
         <Box
           sx={(t) => ({
             border: `1px solid ${t.palette.instrument.alert}`,
@@ -159,7 +150,6 @@ export function Flow() {
   )
 }
 
-/** Hairline link between stages. Rotates to vertical on narrow screens. */
 function Connector() {
   return (
     <Box

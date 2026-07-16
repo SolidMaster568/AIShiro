@@ -1,19 +1,3 @@
-/**
- * Site copy.
- *
- * Every statistic here is carried over verbatim from the current aishiro.co
- * bundle — they are the company's own numbers and should not be invented or
- * drifted. What changed is the prose around them:
- *
- *   - the current site says "healthcare" throughout and never once says
- *     ophthalmology, which throws away the entire differentiator
- *   - the headline is now built from their own 7.2-sources figure rather than
- *     from an abstraction
- *   - "specialist report data ovrwhelm" and "All right reserved" are fixed
- *   - the placeholder footer address is replaced with the real Rotterdam one,
- *     which was already sitting unused in their bundle
- */
-
 export const brand = {
   name: 'AIShiro',
   /** One name. The live site currently ships three. */
@@ -31,13 +15,11 @@ export const nav = [
 
 export const hero = {
   eyebrow: 'Clinical decision support · Ophthalmology',
-  /** Built from their own "7.2 different sources per case". */
   headline: 'Seven systems.\nOne picture.',
   lede:
     'An ophthalmologist assembles a single case from 7.2 separate sources — imaging, notes, history, prior visits. AIShiro consolidates them into one reviewable picture and points to what matters, on top of the systems the hospital already runs.',
   primaryCta: 'Open the viewer',
   secondaryCta: 'See the problem',
-  /** Instrument readout under the hero. Their numbers. */
   readout: [
     { value: '7.2', unit: 'sources', label: 'per case' },
     { value: '4.6', unit: 'min', label: 'spent navigating, per patient' },
@@ -50,7 +32,6 @@ export const problem = {
   headline: 'The data arrived.\nThe attention did not.',
   lede:
     'Eye care generates more imaging per patient than almost any other specialty — OCT, fundus, visual fields, biometry, notes. None of it is scarce. What is scarce is the specialist reading it.',
-  /** Verbatim figures from the live bundle, with the "ovrwhelm" typo fixed. */
   pains: [
     {
       key: 'cognitive',
@@ -81,7 +62,6 @@ export const problem = {
       detail: 'of clinical indicators missed on review',
     },
   ],
-  /** The market frame, for the CEO half of the room. */
   market: [
     { value: '22', unit: '%', label: 'Diagnostic delay' },
     { value: '37', unit: '%', label: 'Provider burnout' },
@@ -119,15 +99,6 @@ export const flow = {
   ],
 } as const
 
-/**
- * What the platform does.
- *
- * This replaces the old capability cards, which stated four *benefits*
- * ("Reporting and diagnostics", "No isolated silos", "Load, not volume",
- * "Earlier intervention") and left a reader unable to say what a single screen
- * did. Each function below carries its positioning in one line and then proves
- * it with a working panel, so the argument and the evidence sit together.
- */
 export const functions = {
   eyebrow: 'What it does',
   headline: 'Four functions.\nEach one running.',
@@ -178,10 +149,6 @@ export const company = {
   ],
 } as const
 
-/**
- * Leadership. Name and title only — no bios or descriptors invented here that
- * the company hasn't stated for public use.
- */
 export const team = [
   { key: 'udaya', name: 'Udaya Malla', role: 'Founder & CEO' },
   { key: 'yagnic', name: 'Yagnic Vanam', role: 'CTO' },
@@ -208,6 +175,5 @@ export const footer = {
     { title: 'Product', items: ['Platform', 'Viewer', 'Integrations'] },
     { title: 'Company', items: ['About us', 'Contact us', 'Careers'] },
   ],
-  /** The live site ships "© 2023 AIKalpa. All right reserved." Both fixed. */
   legal: `© ${new Date().getFullYear()} ${brand.name}. All rights reserved.`,
 } as const

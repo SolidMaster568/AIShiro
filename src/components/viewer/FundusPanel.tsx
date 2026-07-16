@@ -14,18 +14,6 @@ interface Props {
   findings: Finding[]
 }
 
-/**
- * The fundus view.
- *
- * Two stacked canvases: the retina (expensive, redrawn only when the eye or the
- * size changes) and the annotation layer (cheap, redrawn on every pointer move).
- * Splitting them is what lets the scan line track the cursor at full frame rate
- * without re-growing the vasculature.
- *
- * The whole surface is exposed as a slider rather than a decorative image, so
- * the scan line is reachable by keyboard and announced properly. The findings
- * are real buttons layered over the canvas.
- */
 export function FundusPanel({ geo, findings }: Props) {
   const theme = useTheme()
   const dispatch = useAppDispatch()
@@ -37,10 +25,6 @@ export function FundusPanel({ geo, findings }: Props) {
 
   const S = Math.floor(Math.min(size.w, size.h) || 0)
 
-  // Markers and callouts are sized off the canvas, not fixed in pixels. Several
-  // findings sit within a disc-width of each other, so a fixed badge that reads
-  // fine on the desktop panel piles into an unreadable stack on a phone-width
-  // fundus. Scaling keeps their crowding constant across sizes.
   const badge = Math.round(Math.max(14, Math.min(19, S * 0.04)))
   const calloutW = Math.max(150, Math.min(232, S - 32))
 
@@ -56,14 +40,12 @@ export function FundusPanel({ geo, findings }: Props) {
     [theme],
   )
 
-  // Base retina. Independent of all interactive state on purpose.
   useEffect(() => {
     if (!baseRef.current || S < 8) return
     const ctx = setupCanvas(baseRef.current, S, S)
     if (ctx) renderFundus(ctx, geo, S)
   }, [geo, S])
 
-  // Annotation layer.
   useEffect(() => {
     if (!overlayRef.current || S < 8) return
     const ctx = setupCanvas(overlayRef.current, S, S)
@@ -198,8 +180,6 @@ export function FundusPanel({ geo, findings }: Props) {
             )
           })}
 
-        {/* Callout for the finding under focus. Only one is ever shown — six
-            permanent labels would bury the image they are describing. */}
         {analysis === 'analyzed' &&
           (() => {
             const id = hoveredFinding ?? activeFinding

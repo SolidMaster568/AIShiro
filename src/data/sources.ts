@@ -1,24 +1,8 @@
-/**
- * The systems a single eye-care case is assembled from.
- *
- * This is where the site's "Seven systems. One picture." headline becomes
- * countable rather than a rounding of the company's 7.2-sources-per-case
- * figure. Seven rows, four incompatible formats, one study out.
- *
- * Deliberately named by modality and wire format rather than by vendor. The
- * format heterogeneity is a verifiable fact about how eye clinics are wired;
- * naming specific device manufacturers would assert integrations this project
- * cannot vouch for. It also makes the vendor-neutrality argument better: the
- * problem is not *which* box you bought, it is that four formats have to be
- * reconciled before anyone can read the case.
- */
-
 export interface Source {
   key: string
   modality: string
   format: string
   detail: string
-  /** Bytes-ish weight, purely to vary the ingestion animation's pacing. */
   weight: number
 }
 

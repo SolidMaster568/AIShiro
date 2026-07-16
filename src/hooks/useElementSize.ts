@@ -5,11 +5,6 @@ export interface Size {
   h: number
 }
 
-/**
- * Observes an element's rendered size. The canvases need real pixel dimensions
- * to size their backing stores correctly, and CSS-only sizing would leave them
- * blurry on high-DPR displays.
- */
 export function useElementSize<T extends HTMLElement>(): [React.RefObject<T>, Size] {
   const ref = useRef<T>(null)
   const [size, setSize] = useState<Size>({ w: 0, h: 0 })

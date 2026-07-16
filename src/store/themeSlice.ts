@@ -3,11 +3,6 @@ import type { Mode } from '@/theme/tokens'
 
 const STORAGE_KEY = 'aishiro.mode'
 
-/**
- * Dark is the default because the product is read in a darkened exam room —
- * the same reason every real ophthalmic device ships dark. We still honour an
- * explicit OS preference for light.
- */
 function initialMode(): Mode {
   if (typeof window === 'undefined') return 'dark'
   const stored = window.localStorage.getItem(STORAGE_KEY)

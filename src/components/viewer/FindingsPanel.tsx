@@ -29,17 +29,6 @@ function sevColor(sev: Severity) {
   }
 }
 
-/**
- * The findings list.
- *
- * Selecting a finding drives the scan line to the slice that demonstrates it —
- * that link is the product's actual claim made literal. A specialist should not
- * have to go hunting for the evidence behind an assertion; the instrument
- * should take them there.
- *
- * Confidence is always visible and never rounded to "high/low". A clinician
- * carries the liability for the decision, so they get the number.
- */
 export function FindingsPanel({ findings }: Props) {
   const dispatch = useAppDispatch()
   const { activeFinding, analysis } = useAppSelector((s) => s.viewer)

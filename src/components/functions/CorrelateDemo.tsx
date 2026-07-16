@@ -10,17 +10,6 @@ import { useInView } from '@/hooks/useInView'
 const FUNDUS_PX = 208
 const FIELD_PX = 232
 
-/**
- * Correlate — structure against function.
- *
- * The two panels are not two illustrations of the same idea. The field is
- * *computed* from the fundus: the RNFL wedge's angle drives the arcuate
- * scotoma's position through the eye's own optics. Inferotemporal nerve fibre
- * loss can only produce a superior nasal defect, and when a clinician sees both,
- * the agreement between them is the diagnosis.
- *
- * Hovering either panel lights the corresponding region in the other.
- */
 export function CorrelateDemo() {
   const theme = useTheme()
   const [ref, inView] = useInView<HTMLDivElement>(0.3)

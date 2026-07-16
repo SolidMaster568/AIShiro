@@ -11,14 +11,6 @@ interface Props {
   geo: FundusGeometry
 }
 
-/**
- * The B-scan.
- *
- * Recomputed from the shared geometry whenever the scan line moves, which is
- * the entire point of the panel: it is not a second picture of the same eye, it
- * is the same model sliced along a different axis. Move the line onto the fovea
- * and the pit is there because the pit was computed, not because it was drawn.
- */
 export function OctPanel({ geo }: Props) {
   const theme = useTheme()
   const { scanY, analysis } = useAppSelector((s) => s.viewer)
@@ -52,9 +44,6 @@ export function OctPanel({ geo }: Props) {
     })
   }, [scan, W, H, analysis, theme])
 
-  // The fovea sits only about a third of a disc diameter below the disc centre,
-  // so a horizontal slice through one genuinely clips the other. Reporting only
-  // the first match would be a small lie about what the scan contains.
   const crossing =
     scan.crossesDisc && scan.crossesFovea
       ? 'Fovea + nerve head'
@@ -80,7 +69,6 @@ export function OctPanel({ geo }: Props) {
         <canvas ref={baseRef} style={{ position: 'absolute', inset: 0, display: 'block' }} />
         <canvas ref={overlayRef} style={{ position: 'absolute', inset: 0, display: 'block' }} />
 
-        {/* Depth ruler. An OCT without a scale is a picture, not a measurement. */}
         <Box sx={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 44, pointerEvents: 'none' }}>
           {[0, 250, 500, 750].map((um) => (
             <Box
@@ -122,7 +110,6 @@ export function OctPanel({ geo }: Props) {
         </Typography>
       </Box>
 
-      {/* Live readout strip. These figures move as the line moves. */}
       <Box
         sx={(t) => ({
           display: 'grid',
@@ -138,9 +125,6 @@ export function OctPanel({ geo }: Props) {
             alert: false,
           },
           {
-            // Only meaningful where the slice crosses the measurement ring.
-            // Off the ring we report a dash rather than a number that would be
-            // compared against a reference it does not belong to.
             k: 'RNFL · peripapillary',
             v: scan.peripapillary ? `${scan.rnflMicrons.toFixed(0)} µm` : '—',
             mono: true,
@@ -155,8 +139,6 @@ export function OctPanel({ geo }: Props) {
         ].map((r) => (
           <Box
             key={r.k}
-            // Stable hook for the interaction tests; the visible label is copy
-            // and will change, the readout's identity will not.
             data-readout={r.k.split(' ')[0].toLowerCase()}
             sx={(t) => ({
               px: 1.5,

@@ -14,13 +14,6 @@ const DEMOS: Record<string, ReactNode> = {
   report: <ReportDemo />,
 }
 
-/**
- * The functions section.
- *
- * Alternating rows rather than a grid of cards: each demo needs real width, and
- * the alternation keeps the eye moving down an eight-panel section instead of
- * scanning a wall. The text column carries the argument; the panel proves it.
- */
 export function Functions() {
   return (
     <Section id="platform" eyebrow={functions.eyebrow} headline={functions.headline} lede={functions.lede}>
@@ -32,9 +25,6 @@ export function Functions() {
               key={f.key}
               sx={{
                 display: 'grid',
-                // The columns swap with the row, not just the order — otherwise
-                // the alternating rows hand the demo the narrow column half the
-                // time and squeeze panels that have a fixed minimum width.
                 gridTemplateColumns: { xs: '1fr', md: flip ? '1fr 0.72fr' : '0.72fr 1fr' },
                 gap: { xs: 3, md: 7 },
                 alignItems: 'center',
@@ -43,7 +33,6 @@ export function Functions() {
               <Box
                 sx={{
                   order: { xs: 0, md: flip ? 1 : 0 },
-                  // The text column hugs the demo rather than the page edge.
                   pl: { md: flip ? 2 : 0 },
                   pr: { md: flip ? 0 : 2 },
                 }}
