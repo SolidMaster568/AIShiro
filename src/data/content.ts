@@ -119,36 +119,52 @@ export const flow = {
   ],
 } as const
 
-export const platform = {
-  eyebrow: 'The platform',
-  headline: 'Vendor-neutral,\nby construction.',
+/**
+ * What the platform does.
+ *
+ * This replaces the old capability cards, which stated four *benefits*
+ * ("Reporting and diagnostics", "No isolated silos", "Load, not volume",
+ * "Earlier intervention") and left a reader unable to say what a single screen
+ * did. Each function below carries its positioning in one line and then proves
+ * it with a working panel, so the argument and the evidence sit together.
+ */
+export const functions = {
+  eyebrow: 'What it does',
+  headline: 'Four functions.\nEach one running.',
   lede:
-    'AIShiro does not ask a hospital to replace anything. It reads the devices and record systems already installed, and returns its work to the same places clinicians already look.',
-  /** Reframed from the live site's four cards, made specific to eye care. */
-  capabilities: [
+    'Not screenshots, and not descriptions. Every panel below is live in this page, driven by the same engine as the viewer.',
+  items: [
     {
-      key: 'reporting',
-      title: 'Reporting and diagnostics',
+      key: 'connect',
+      index: '01',
+      title: 'Connect',
+      line: 'Nothing to rip out.',
       detail:
-        'Purpose-built for ophthalmic reporting rather than adapted from general radiology — the model reads OCT, fundus and fields in the terms an eye clinic uses.',
+        'A single case is assembled from seven systems speaking four incompatible formats. AIShiro reads them where they already are — no migration, no standardisation project, no replacing the devices a clinic has already bought.',
     },
     {
-      key: 'silos',
-      title: 'No isolated silos',
+      key: 'correlate',
+      index: '02',
+      title: 'Correlate',
+      line: 'Structure predicts function.',
       detail:
-        'Imaging from one vendor, records from another, fields from a third. AIShiro reads across all of them without asking the hospital to standardise first.',
+        'Damage on the retina implies a specific, predictable hole in the patient’s vision. Reading the two modalities together — and checking whether they agree — is the diagnosis. Reading them in separate applications, ten minutes apart, is the problem.',
     },
     {
-      key: 'overload',
-      title: 'Load, not volume',
+      key: 'track',
+      index: '03',
+      title: 'Track',
+      line: 'A trend, not a snapshot.',
       detail:
-        'The aim is not more analysis. It is less to hold in your head: prior comparison already done, change already surfaced, normal already dismissed.',
+        'Glaucoma is managed over decades. A single thickness means almost nothing without the slope through it, and the slope is invisible unless every prior visit has already been found, aligned and compared.',
     },
     {
-      key: 'intervention',
-      title: 'Earlier intervention',
+      key: 'report',
+      index: '04',
+      title: 'Report',
+      line: 'The model drafts. You sign.',
       detail:
-        'Progression is a trend, not a snapshot. Findings are tracked against the patient’s own history so a slow change is visible before it is a loss.',
+        'The assembling, the measuring and the transcription are done before the specialist opens the case. What is left is the judgement — which is the part that needed a clinician in the first place.',
     },
   ],
 } as const
@@ -161,6 +177,16 @@ export const company = {
     'The intent is narrow and deliberate: reduce the cognitive burden on specialists so they spend less time reviewing data and more time with the patient in front of them. The clinical decision stays with the clinician. Every inference the model makes is shown as an inference, traceable to the pixels it came from.',
   ],
 } as const
+
+/**
+ * Leadership. Name and title only — no bios or descriptors invented here that
+ * the company hasn't stated for public use.
+ */
+export const team = [
+  { key: 'udaya', name: 'Udaya Malla', role: 'Founder & CEO' },
+  { key: 'yagnic', name: 'Yagnic Vanam', role: 'CTO' },
+  { key: 'seema', name: 'Seema Banerjee', role: 'Founder & Advisor' },
+] as const
 
 export const contact = {
   eyebrow: 'Contact',

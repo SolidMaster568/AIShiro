@@ -1,36 +1,44 @@
-import { Box, Typography } from '@mui/material'
+import { Box, Typography, useTheme } from '@mui/material'
 
 interface WordmarkProps {
   size?: number
 }
 
 /**
- * The mark is an optic nerve head: an outer disc, an inset cup, and a notch in
- * the inferior rim. It is the same structure the viewer measures, drawn at
- * 20px — the logo is a diagram of what the product looks at.
+ * The mark: a ring for the neuroretinal rim, broken at 138.7° — the exact
+ * wedge angle src/retina/fundus.ts uses for this project's demo case, not a
+ * rounded stand-in. It reads as an instrument rather than another AI-vision
+ * eyeball, and the break carries two meanings at once: clinically it is the
+ * ISNT-rule rim defect the viewer reports, and conceptually it is a circle
+ * that hasn't been closed — the same idea as "seven systems, one picture"
+ * stated as a shape instead of a sentence.
+ *
+ * The cup dot (0.62 C/D, the same ratio reported in the viewer) only appears
+ * at 32px and above. Below that it was tested down to 16px and the second
+ * colour stops resolving before the ring itself does, so it drops rather than
+ * degrading into noise — see the mark study for the size ladder this is based on.
  */
 export function Wordmark({ size = 20 }: WordmarkProps) {
+  const theme = useTheme()
+  const t = theme.palette.instrument
+  const duotone = size >= 32
+
   return (
     <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1.25 }}>
       <Box
         component="svg"
-        viewBox="0 0 24 24"
+        viewBox="0 0 100 100"
         sx={{ width: size, height: size, display: 'block', flexShrink: 0 }}
         aria-hidden="true"
       >
-        <ellipse
-          cx="12"
-          cy="12"
-          rx="9"
-          ry="10"
+        <path
+          d="M 19.89 63.5 A 33 33 0 1 1 32.77 78.15"
           fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          opacity="0.45"
+          stroke={t.signal}
+          strokeWidth={duotone ? 9 : 11}
+          strokeLinecap="butt"
         />
-        {/* Cup, sitting slightly inferior — the rim is thinnest at the bottom. */}
-        <ellipse cx="12" cy="12.8" rx="5" ry="5.6" fill="currentColor" opacity="0.16" />
-        <ellipse cx="12" cy="12.8" rx="5" ry="5.6" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        {duotone && <circle cx="39.49" cy="59.25" r="7.5" fill={t.data} />}
       </Box>
       <Typography
         component="span"

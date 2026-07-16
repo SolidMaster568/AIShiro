@@ -1,6 +1,7 @@
 import { Box, Typography } from '@mui/material'
 import { Section } from '@/components/ui/Section'
 import { company, brand } from '@/data/content'
+import { Team } from './Team'
 
 export function Company() {
   return (
@@ -55,6 +56,8 @@ export function Company() {
           </Typography>
         </Box>
       </Box>
+
+      <Team />
     </Section>
   )
 }
