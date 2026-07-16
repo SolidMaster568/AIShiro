@@ -3,15 +3,6 @@ import { Box, Typography } from '@mui/material'
 import { useInView } from '@/hooks/useInView'
 import { sources, formatCount } from '@/data/sources'
 
-/**
- * Connect — the seven systems, resolving.
- *
- * This is the panel that makes the hero's "Seven systems" countable. Seven rows
- * link in sequence, four different wire formats among them, one study out the
- * other side. Nothing is migrated and nothing is replaced, which is the whole
- * of the vendor-neutral claim stated as a fact on screen rather than as an
- * adjective in a paragraph.
- */
 export function ConnectDemo() {
   const [ref, inView] = useInView<HTMLDivElement>(0.3)
   const [linked, setLinked] = useState(0)

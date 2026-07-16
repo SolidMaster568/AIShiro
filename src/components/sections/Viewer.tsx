@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material'
 import { Section } from '@/components/ui/Section'
 import { GlaucomaViewer } from '@/components/viewer/GlaucomaViewer'
 
-export function ViewerSection() {
+export function Viewer() {
   return (
     <Section
       id="viewer"

@@ -19,18 +19,6 @@ const EYE_OPTIONS = [
   { value: 'OS' as const, label: 'OS · L' },
 ]
 
-/**
- * The viewer.
- *
- * This is the section that replaces the current site's static "Glaucoma
- * Visualizer" JPEG. Everything in it derives from one procedural geometry:
- * the fundus draws it, the B-scan slices it, and the findings sit on it at
- * known coordinates.
- *
- * The raw/analysed switch is the argument in miniature — flip to Raw and the
- * image is exactly as hard to read as it is in clinic; flip back and the model
- * has done the assembling. Nothing about that comparison is staged.
- */
 export function GlaucomaViewer() {
   const dispatch = useAppDispatch()
   const { eye, analysis, sweeping } = useAppSelector((s) => s.viewer)
@@ -42,9 +30,6 @@ export function GlaucomaViewer() {
   const rootRef = useRef<HTMLDivElement>(null)
   const visible = useRef(false)
 
-  // Idle attract sweep. It runs only while the viewer is actually on screen,
-  // and any deliberate interaction kills it for good — a demo that keeps
-  // wrestling the cursor back is worse than no demo.
   useEffect(() => {
     const el = rootRef.current
     if (!el) return
@@ -68,8 +53,6 @@ export function GlaucomaViewer() {
       last = now
       if (visible.current) {
         t += dt / 4200
-        // Ease across the pole rather than sweeping linearly — it dwells near
-        // the fovea and the disc, which is where there is something to see.
         const p = (Math.sin(t * Math.PI * 2 - Math.PI / 2) + 1) / 2
         dispatch(setScanY(0.3 + p * 0.32))
       }
@@ -88,8 +71,6 @@ export function GlaucomaViewer() {
         background: t.palette.instrument.bgRaised,
       })}
     >
-      {/* Instrument header. On phones the meta line and the two mode switches
-          split into two deliberate rows rather than wrapping into each other. */}
       <Box
         sx={(t) => ({
           display: 'flex',
@@ -111,8 +92,6 @@ export function GlaucomaViewer() {
             {study.age}
             {study.sex} · {study.acquired}
           </Typography>
-          {/* An unmissable claim about what this data is. A viewer this
-              convincing must never be mistakable for a real patient. */}
           <Box
             sx={(t) => ({
               px: 0.75,
@@ -152,10 +131,6 @@ export function GlaucomaViewer() {
         </Box>
       </Box>
 
-      {/* Body. The tracks are minmax(0, …) — including the single mobile column —
-          so a track can shrink below its content. Without the 0 floor the fundus's
-          square (a fixed pixel size) becomes the column's minimum width, the column
-          refuses to shrink on resize, and the whole viewer holds its desktop size. */}
       <Box
         sx={{
           display: 'grid',
@@ -240,7 +215,6 @@ export function GlaucomaViewer() {
           </Box>
         </Box>
 
-        {/* Analysis column. */}
         <Box sx={{ display: 'flex', flexDirection: 'column', minWidth: 0 }}>
           <Box
             sx={(t) => ({
@@ -284,7 +258,6 @@ export function GlaucomaViewer() {
         </Box>
       </Box>
 
-      {/* Impression bar. */}
       <Box
         sx={(t) => ({
           display: 'flex',

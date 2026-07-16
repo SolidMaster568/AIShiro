@@ -5,14 +5,6 @@ import { contact } from '@/data/content'
 
 type Status = 'idle' | 'error' | 'sent'
 
-/**
- * Contact form.
- *
- * The live site posts these to Firestore and reads them back in a PIN-gated
- * admin panel. This build has no backend, so the form validates and confirms
- * locally — and says so, quietly, rather than implying a message was delivered
- * that nobody will ever receive.
- */
 export function Contact() {
   const [values, setValues] = useState({ name: '', email: '', country: '', message: '' })
   const [status, setStatus] = useState<Status>('idle')

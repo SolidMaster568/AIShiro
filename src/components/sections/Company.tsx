@@ -31,7 +31,6 @@ export function Company() {
           ))}
         </Box>
 
-        {/* The real address — the live footer still ships a placeholder one. */}
         <Box
           sx={(t) => ({
             border: `1px solid ${t.palette.instrument.line}`,

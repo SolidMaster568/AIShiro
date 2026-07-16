@@ -93,18 +93,11 @@ export type Mode = keyof typeof palette
 export type Tokens = (typeof palette)[Mode]
 
 export const font = {
-  /** Editorial display. Carries the clinical-journal register. */
   display: '"Instrument Serif", "Iowan Old Style", Georgia, serif',
-  /** UI. Archivo is what the current site already loads — continuity, on purpose. */
   ui: '"Archivo Variable", "Archivo", system-ui, -apple-system, sans-serif',
-  /** Data. Every number on this site is monospaced. Instruments don't kern figures. */
   mono: '"JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace',
 } as const
 
-/**
- * Radii stay under 4px on purpose. The single loudest tell of a generated
- * marketing page is the 24px pill; measuring hardware has corners.
- */
 export const radius = {
   none: 0,
   sm: 2,
@@ -114,7 +107,6 @@ export const radius = {
 } as const
 
 export const duration = {
-  /** Instrument motion is short and damped. Nothing floats. */
   fast: 120,
   base: 220,
   slow: 420,
@@ -122,7 +114,6 @@ export const duration = {
 } as const
 
 export const easing = {
-  /** Mechanical settle — fast out, precise stop. No bounce, ever. */
   instrument: 'cubic-bezier(0.2, 0.0, 0.0, 1.0)',
   enter: 'cubic-bezier(0.16, 1, 0.3, 1)',
 } as const

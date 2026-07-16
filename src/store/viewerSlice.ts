@@ -4,16 +4,11 @@ export type Eye = 'OD' | 'OS'
 export type AnalysisMode = 'raw' | 'analyzed'
 
 export interface ViewerState {
-  /** Raw shows what the camera saw. Analysed shows what the model added. */
   analysis: AnalysisMode
   eye: Eye
-  /** Normalised 0..1 vertical position of the B-scan line across the fundus. */
   scanY: number
-  /** Finding the user has pinned by clicking. */
   activeFinding: string | null
-  /** Finding under the cursor. Kept separate from active so hover never destroys a pin. */
   hoveredFinding: string | null
-  /** Auto-sweep of the scan line, used as an idle attract loop. */
   sweeping: boolean
 }
 

@@ -1,47 +1,24 @@
 import type { FundusGeometry } from '@/retina/fundus'
 
-/**
- * Model findings for the demo study.
- *
- * Positions are derived from the fundus geometry rather than hard-coded, so
- * they follow the anatomy when the eye is switched OD ↔ OS. Each finding also
- * carries the scan line position that demonstrates it — selecting "RNFL wedge"
- * drives the B-scan to the slice where the thinning is actually visible, which
- * is the whole argument of the product in one gesture.
- *
- * The clinical picture is a coherent one: this is an eye with early-to-moderate
- * glaucomatous optic neuropathy. The signs agree with each other on purpose —
- * an elevated cup, inferior rim loss, a matching RNFL wedge, and a disc
- * haemorrhage are the classic constellation, and a reviewer who knows the
- * disease should find nothing here that contradicts anything else.
- */
-
 export type Severity = 'high' | 'moderate' | 'low' | 'normal'
 
 export interface Finding {
   id: string
   label: string
   detail: string
-  /** Model confidence, 0..1. */
   confidence: number
   severity: Severity
-  /** Position on the fundus, normalised. */
   x: number
   y: number
-  /** Marker radius, normalised. */
   r: number
-  /** Measured value, where the finding is quantitative. */
   metric?: { value: string; unit: string; ref: string; abnormal: boolean }
-  /** Scan line position that best demonstrates this finding. */
   scanY: number
-  /** Which modality produced it. */
   modality: 'Fundus' | 'OCT' | 'Fundus + OCT'
 }
 
 export function buildFindings(geo: FundusGeometry): Finding[] {
   const temporal = geo.eye === 'OD' ? -1 : 1
 
-  // Mid-wedge, roughly halfway along the defect.
   const wedgeX = geo.disc.x + Math.cos(geo.wedge.angle) * (geo.discRx + geo.wedge.length * 0.42)
   const wedgeY = geo.disc.y + Math.sin(geo.wedge.angle) * (geo.discRx + geo.wedge.length * 0.42)
 
@@ -133,7 +110,6 @@ export function buildFindings(geo: FundusGeometry): Finding[] {
   ]
 }
 
-/** Study metadata for the instrument chrome. Synthetic — and labelled as such. */
 export const study = {
   patientId: 'AIS-0417-SYN',
   age: 64,

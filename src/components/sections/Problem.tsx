@@ -2,14 +2,6 @@ import { Box, Typography } from '@mui/material'
 import { Section } from '@/components/ui/Section'
 import { problem } from '@/data/content'
 
-/**
- * The problem, stated as measurements.
- *
- * Every figure is AIShiro's own, lifted from the current site. The change is
- * presentation: on the live site these sit inside a sentence in a purple
- * gradient card ("Cognitive Overload 82% specialist report data ovrwhelm").
- * Here they are set as instrument readings, which is what they are.
- */
 export function Problem() {
   return (
     <Section id="problem" eyebrow={problem.eyebrow} headline={problem.headline} lede={problem.lede}>
@@ -58,7 +50,6 @@ export function Problem() {
         ))}
       </Box>
 
-      {/* Market strip — the CEO's half of the argument, kept deliberately quiet. */}
       <Box
         sx={(t) => ({
           display: 'grid',

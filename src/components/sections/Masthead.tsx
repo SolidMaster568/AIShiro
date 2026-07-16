@@ -1,8 +1,8 @@
 import { Box, Button, Container, Typography } from '@mui/material'
 import { hero } from '@/data/content'
-import { HeroRetina } from './HeroRetina'
+import { MastheadRetina } from './MastheadRetina'
 
-export function Hero() {
+export function Masthead() {
   return (
     <Box
       id="top"
@@ -14,15 +14,12 @@ export function Hero() {
         alignItems: 'center',
         py: { xs: 8, md: 4 },
         overflow: 'hidden',
-        // Hero sits 60px down (below the sticky nav in flow); offsetting the
-        // anchor by more than that clamps the "#top" jump to the true page top.
         scrollMarginTop: '72px',
       }}
     >
-      <HeroRetina />
+      <MastheadRetina />
 
       <Container maxWidth="lg" sx={{ position: 'relative', zIndex: 1 }}>
-        {/* Held well clear of the retina; body copy must never sit on it. */}
         <Box sx={{ maxWidth: { xs: '100%', md: 560 } }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: { xs: 3, md: 4 } }}>
             <Box sx={(t) => ({ width: 18, height: '1px', background: t.palette.instrument.signal })} />
@@ -38,9 +35,6 @@ export function Hero() {
                 component="span"
                 sx={{
                   display: 'block',
-                  // The second line is the resolution of the first; setting it
-                  // in the signal colour makes the sentence turn rather than
-                  // just continue.
                   color: i === 1 ? (t) => t.palette.instrument.signal : 'inherit',
                 }}
               >
@@ -70,7 +64,6 @@ export function Hero() {
             </Button>
           </Box>
 
-          {/* Readout strip. Their own numbers, stated as measurements. */}
           <Box
             sx={(t) => ({
               display: 'grid',

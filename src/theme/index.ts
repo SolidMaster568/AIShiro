@@ -31,7 +31,6 @@ declare module '@mui/material/Typography' {
   }
 }
 
-/** MUI wants 25 elevations. We refuse all of them — this instrument is flat. */
 const noShadows = Array(25).fill('none') as Theme['shadows']
 
 export function createAppTheme(mode: Mode): Theme {
@@ -62,7 +61,6 @@ export function createAppTheme(mode: Mode): Theme {
 
     typography: {
       fontFamily: font.ui,
-      // Archivo's variable axis gives us real weights; we stay off 700 for body.
       fontWeightRegular: 400,
       fontWeightMedium: 500,
       fontWeightBold: 600,

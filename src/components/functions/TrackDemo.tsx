@@ -17,19 +17,6 @@ const Y1 = 106
 const x = (t: number) => PAD.l + ((t - X0) / (X1 - X0)) * PLOT_W
 const y = (v: number) => PAD.t + ((Y1 - v) / (Y1 - Y0)) * PLOT_H
 
-/**
- * Track — RNFL over six years.
- *
- * Single measure, single axis. RNFL and visual-field MD both decline here and it
- * is tempting to plot them together, but they have unrelated scales and units:
- * a second y-axis would let the two lines be aligned arbitrarily and invent a
- * correlation the data doesn't contain. One measure per plot.
- *
- * The reference line is age-expected thinning from the same starting point. The
- * wedge between it and the measured series is the loss attributable to disease
- * rather than to being 64 — which is the only comparison that makes a single
- * thickness meaningful.
- */
 export function TrackDemo() {
   const theme = useTheme()
   const [ref, inView] = useInView<HTMLDivElement>(0.3)

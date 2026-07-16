@@ -1,11 +1,11 @@
 import { Box } from '@mui/material'
 import { Nav } from './layout/Nav'
 import { Footer } from './layout/Footer'
-import { Hero } from './sections/Hero'
+import { Masthead } from './sections/Masthead'
 import { Problem } from './sections/Problem'
 import { Flow } from './sections/Flow'
 import { Functions } from './sections/Functions'
-import { ViewerSection } from './sections/ViewerSection'
+import { Viewer } from './sections/Viewer'
 import { Company } from './sections/Company'
 import { Contact } from './sections/Contact'
 
@@ -14,11 +14,11 @@ export function Page() {
     <>
       <Nav />
       <Box component="main">
-        <Hero />
+        <Masthead />
         <Problem />
         <Flow />
         <Functions />
-        <ViewerSection />
+        <Viewer />
         <Company />
         <Contact />
       </Box>

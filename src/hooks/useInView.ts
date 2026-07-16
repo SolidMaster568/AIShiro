@@ -1,13 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-/**
- * Fires once when an element first reaches the viewport.
- *
- * The function demos animate on arrival rather than on mount — an ingestion
- * sequence that played while the reader was still in the hero has simply not
- * happened as far as they are concerned. Latching on means scrolling back does
- * not replay it, which reads as a loop rather than as an event.
- */
 export function useInView<T extends HTMLElement>(threshold = 0.35): [React.RefObject<T>, boolean] {
   const ref = useRef<T>(null)
   const [seen, setSeen] = useState(false)

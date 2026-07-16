@@ -5,17 +5,6 @@ import { getFundus } from '@/retina/fundus'
 import { buildFindings, study } from '@/data/findings'
 import { progression } from '@/data/progression'
 
-/**
- * Report — drafted by the model, signed by the clinician.
- *
- * This is where the 4.6 minutes actually come back: the assembling, the prior
- * comparison and the transcription are done, and what is left is the judgement.
- *
- * The plan field is deliberately left empty. Everything above it is observation
- * and measurement, which a model can do; the plan is a decision about a person,
- * which it should not. That empty field is the product's whole position, and it
- * is worth more than any feature in this section.
- */
 export function ReportDemo() {
   const [ref, inView] = useInView<HTMLDivElement>(0.3)
   const [typed, setTyped] = useState(0)

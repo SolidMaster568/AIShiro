@@ -10,14 +10,9 @@ interface SegmentedProps<T extends string> {
   options: readonly Option<T>[]
   onChange: (v: T) => void
   ariaLabel: string
-  /** Tints the selected segment with the data colour rather than the signal. */
   accent?: 'signal' | 'data'
 }
 
-/**
- * A hardware-style segmented switch. Sharp, hairline-bordered, no sliding pill —
- * a physical mode switch is either in one position or the other.
- */
 export function Segmented<T extends string>({ value, options, onChange, ariaLabel, accent = 'signal' }: SegmentedProps<T>) {
   return (
     <Box

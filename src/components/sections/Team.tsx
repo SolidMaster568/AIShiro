@@ -10,23 +10,6 @@ const PHOTOS: Record<string, string> = {
   seema: seemaPhoto,
 }
 
-/**
- * Leadership.
- *
- * The three source photos don't match each other — two colour studio
- * headshots and one black-and-white casual shot, one of them with a circular
- * vignette already baked into its corners from a prior crop. Every photo gets
- * the same duotone treatment and a painted radial vignette that ramps to the
- * frame's own solid background colour at the edge.
- *
- * A CSS mask (fading to transparent) was tried first and rejected: two of
- * these photos have near-white backgrounds, so "transparent" at the edge
- * still shows those bright source pixels blended at reduced alpha, which
- * reads as a pale halo instead of disappearing. Painting an opaque vignette —
- * the same technique renderFundus.ts uses for the retina — hides the source
- * regardless of how bright it is, and reuses a visual idea the page already
- * has rather than introducing a new one.
- */
 export function Team() {
   return (
     <Box sx={{ mt: { xs: 6, md: 9 } }}>
@@ -74,11 +57,6 @@ export function Team() {
                 }}
               />
 
-              {/* Painted vignette, opaque at the edge — not a mask. A mask that
-                  fades to transparent still shows bright source pixels blended
-                  through; this instead ramps to the frame's own solid colour,
-                  which hides the source completely regardless of how bright it
-                  starts. */}
               <Box
                 aria-hidden="true"
                 sx={(t) => ({
